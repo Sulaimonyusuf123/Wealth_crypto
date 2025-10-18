@@ -1,239 +1,90 @@
+// Footer.jsx
+
 import React from 'react';
-import { Facebook, Twitter, Instagram, Linkedin, Youtube } from 'lucide-react';
-import logo from "../Components/Logo.png"
+import { Facebook, Instagram, Twitter, Youtube } from 'lucide-react';
+import log1 from "../Components/log.png";
+import google from "../Components/google.png";
+import app from "../Components/app.png";
 
-const CryptoFooter = () => {
-  const footerSections = {
-    company: {
-      title: "Company",
-      links: [
-        "About Us",
-        "Blog",
-        "Careers",
-        "Student",
-        "Security",
-        "Trust and Safety",
-        "Newsroom",
-        "Videos"
-      ]
-    },
-    learn: {
-      title: "Learn",
-      links: [
-        "What's Trending",
-        "Product News",
-        "Events",
-        "University",
-        "Research",
-        "Market Updates"
-      ]
-    },
-    products: {
-      title: "Products",
-      links: [
-        "Stock & Fund",
-        "Cash Card",
-        "Crypto",
-        "Options",
-        "Gold",
-        "Learn Snacks"
-      ]
-    },
-    support: {
-      title: "Support",
-      links: [
-        "Support Center",
-        "Contact Us",
-        "System Status",
-        "Areas of Availability"
-      ]
-    },
-    resources: {
-      title: "Resources",
-      links: [
-        "Prices",
-        "Site Widgets",
-        "Tax",
-        "Support"
-      ]
-    }
-  };
-
+export default function Footer() {
   return (
-    <footer className="bg-white border-t border-gray-200">
-      <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8 py-12">
-        
-      
-        <div className="lg:hidden">
-         
-          <div className="text-center mb-8 space-y-4">
-            <div className="flex justify-center">
-              <a 
-                href="/" 
-                className="hover:opacity-80 transition-opacity"
-              >
-                <img 
-                  src={logo} 
-                  alt="urCrypto Logo" 
-                  className="w-[155px] h-[38px]"
-                />
-              </a>
-            </div>
-            <p className="text-gray-600 text-base font-normal leading-6">
-              Take your crypto to the next level
-            </p>
-            
+    <footer className="text-white py-16" style={{ backgroundColor: '#00784A' }}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           
-            <div className="flex justify-center space-x-3 pt-2">
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Facebook className="w-4 h-4 text-white" />
+          {/* Column 1 - Company Info */}
+          <div className="space-y-6">
+            {/* Logo */}
+            <div className="flex items-center gap-3">
+              <img src={log1} alt="TurkeyIsBank Logo" className="w-10 h-10 object-contain brightness-0 invert" />
+              <span className="text-xl font-bold text-white">TURKRYISBANK</span>
+            </div>
+
+            {/* Address */}
+            <div className="space-y-2 text-sm">
+              <p>264 Manon road FI 456 caron Town</p>
+              <p>Office No 3457</p>
+              <p>info@salem.com</p>
+              <p>1-800-356-6522</p>
+            </div>
+
+            {/* Social Media Icons */}
+            <div className="flex items-center gap-3">
+              <a href="#" className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors">
+                <Facebook className="w-5 h-5 text-emerald-600" />
               </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Twitter className="w-4 h-4 text-white" />
+              <a href="#" className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors">
+                <Instagram className="w-5 h-5 text-emerald-600" />
               </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Instagram className="w-4 h-4 text-white" />
+              <a href="#" className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors">
+                <Twitter className="w-5 h-5 text-emerald-600" />
               </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Linkedin className="w-4 h-4 text-white" />
-              </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Youtube className="w-4 h-4 text-white" />
+              <a href="#" className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors">
+                <Youtube className="w-5 h-5 text-emerald-600" />
               </a>
             </div>
           </div>
 
-        
-          <div className="grid grid-cols-2 gap-8 mb-8">
-            {Object.entries(footerSections).map(([key, section]) => (
-              <div key={key} className="space-y-4">
-                <h3 className="text-gray-900 font-semibold text-base leading-6">
-                  {section.title}
-                </h3>
-                <ul className="space-y-3">
-                  {section.links.map((link, index) => (
-                    <li key={index}>
-                      <a 
-                        href="#" 
-                        className="text-gray-600 hover:text-gray-900 transition-colors text-sm font-normal leading-5"
-                        style={{ fontFamily: 'Inter', letterSpacing: '0px' }}
-                      >
-                        {link}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          {/* Column 2 - About us */}
+          <div>
+            <h3 className="text-xl font-bold mb-6">About us</h3>
+            <ul className="space-y-3 text-sm">
+              <li><a href="#" className="hover:text-emerald-200 transition-colors">Careers</a></li>
+              <li><a href="#" className="hover:text-emerald-200 transition-colors">Blog</a></li>
+              <li><a href="#" className="hover:text-emerald-200 transition-colors">Team</a></li>
+              <li><a href="#" className="hover:text-emerald-200 transition-colors">Contact Us</a></li>
+            </ul>
           </div>
-        </div>
 
-        
-        <div className="hidden lg:grid lg:grid-cols-6 gap-8 lg:gap-12">
-      
-          <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center">
-              <a 
-                href="/" 
-                className="hover:opacity-80 transition-opacity"
-              >
-                <img 
-                  src={logo} 
-                  alt="urCrypto Logo" 
-                  className="h-8 w-auto"
-                />
-              </a>
-            </div>
-            <p className="text-gray-600 text-base font-normal leading-6">
-              Take your crypto to the next level
+          {/* Column 3 - Our Services */}
+          <div>
+            <h3 className="text-xl font-bold mb-6">Our Services</h3>
+            <ul className="space-y-3 text-sm">
+              <li><a href="#" className="hover:text-emerald-200 transition-colors">Internet Banking</a></li>
+              <li><a href="#" className="hover:text-emerald-200 transition-colors">Mobile Banking</a></li>
+              <li><a href="#" className="hover:text-emerald-200 transition-colors">Alista Bank Security</a></li>
+              <li><a href="#" className="hover:text-emerald-200 transition-colors">Rates And Charges</a></li>
+            </ul>
+          </div>
+
+          {/* Column 4 - Download App */}
+          <div>
+            <h3 className="text-xl font-bold mb-6">DOWNLOAD OUR APP</h3>
+            <p className="text-sm mb-6">
+              Tackle your Banking with our Mobile app and Make Your Life Easy.
             </p>
-            
-           
-            <div className="flex space-x-3 pt-2">
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Facebook className="w-4 h-4 text-white" />
+            <div className="flex items-center gap-3">
+              <a href="#" className="block">
+                <img src={google} alt="Get it on Google Play" className="h-12 w-auto" />
               </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Twitter className="w-4 h-4 text-white" />
-              </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Instagram className="w-4 h-4 text-white" />
-              </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Linkedin className="w-4 h-4 text-white" />
-              </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Youtube className="w-4 h-4 text-white" />
+              <a href="#" className="block">
+                <img src={app} alt="Download on the App Store" className="h-12 w-auto" />
               </a>
             </div>
           </div>
 
-          
-          <div className="lg:col-span-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8">
-            {Object.entries(footerSections).map(([key, section]) => (
-              <div key={key} className="space-y-4">
-                <h3 className="text-gray-900 font-semibold text-base leading-6">
-                  {section.title}
-                </h3>
-                <ul className="space-y-3">
-                  {section.links.map((link, index) => (
-                    <li key={index}>
-                      <a 
-                        href="#" 
-                        className="text-gray-600 hover:text-gray-900 transition-colors text-base font-normal leading-6"
-                        style={{ fontFamily: 'Inter', letterSpacing: '0px' }}
-                      >
-                        {link}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-
-       
-        <div className="border-t border-gray-200 mt-12 pt-8">
-          <div className="text-center">
-            <p className="text-gray-500 text-base font-normal leading-6" style={{ fontFamily: 'Inter' }}>
-              ©All rights reserved.
-            </p>
-          </div>
         </div>
       </div>
     </footer>
   );
-};
-
-export default CryptoFooter;
+}
