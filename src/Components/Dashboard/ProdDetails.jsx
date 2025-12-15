@@ -1,17 +1,23 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Heart, Eye, Plus, Minus, Star, ThumbsUp, ThumbsDown } from 'lucide-react';
+import { useCart } from '../Auth/CartContext'; // Add this import
 import black from '../Images/black.png';
 import circle from '../Images/circle.png';
+import details1 from '../Images/details1.png';
+import details2 from '../Images/details2.png';
+import details3 from '../Images/details3.png';
+import details4 from '../Images/cars.png';
 
 export const ProdDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { addToCart, addToShortlist, isInShortlist } = useCart(); // Add this
   const [quantity, setQuantity] = useState(1);
   const [selectedColor, setSelectedColor] = useState('black');
   const [activeReviewFilter, setActiveReviewFilter] = useState('all');
+  const [addedToCart, setAddedToCart] = useState(false); // Add this
 
- 
   const product = {
     id: id,
     name: 'Tesla Model X',
@@ -21,8 +27,9 @@ export const ProdDetails = () => {
     discount: '-20%',
     soldCount: 1238,
     rating: 4.5,
-    review : 121,
+    review: 121,
     description: 'Experience the future of driving with the Tesla Model X, a premium all-electric SUV designed for performance, comfort, and advanced technology. Featuring Autopilot capabilities, Falcon Wing doors, and a spacious cabin that seats up to seven, the Model X delivers unmatched versatility for families and explorers.',
+    image: black, // Add this for cart
     colors: [
       { name: 'Royal Brown', value: 'black', hex: '#1a1a1a' },
       { name: 'Silver', value: 'silver', hex: '#c0c0c0' },
@@ -30,12 +37,12 @@ export const ProdDetails = () => {
       { name: 'Red', value: 'red', hex: '#e74c3c' }
     ],
     relatedProducts: [
-      { id: 1, name: 'Tesla Model X', price: 29234, rating: 4.5, sold: 1234, badges: ['Promo', 'Qualified', 'Verified'] },
-      { id: 2, name: 'Tesla Model X', price: 29234, rating: 4.5, sold: 1234, badges: ['Promo', 'Qualified', 'Verified'] },
-      { id: 3, name: 'Tesla Model X', price: 29234, rating: 4.5, sold: 1234, badges: ['Promo', 'Qualified', 'Verified'] },
-      { id: 4, name: '2024 Mercedes-Benz CLE', price: 29234, rating: 4.5, sold: 1245, badges: ['Promo', 'Qualified', 'Verified'] }
+      { id: 1, name: 'Tesla Model X', price: 29234, rating: 4.5, sold: 1234, badges: ['Promo', 'Qualified', 'Verified'], image: details1 },
+      { id: 2, name: 'Tesla Model X', price: 29234, rating: 4.5, sold: 1234, badges: ['Promo', 'Qualified', 'Verified'], image: details2 },
+      { id: 3, name: 'Tesla Model X', price: 29234, rating: 4.5, sold: 1234, badges: ['Promo', 'Qualified', 'Verified'], image: details3 },
+      { id: 4, name: '2024 Mercedes-Benz CLE', price: 29234, rating: 4.5, sold: 1245, badges: ['Promo', 'Qualified', 'Verified'], image: details4 }
     ],
-    reviews : [
+    reviews: [
       { id: 1, author: 'Darrell Steward', rating: 5, comment: 'This is amazing product I have.', date: 'July 6, 2020 03:29 PM', likes: 128 },
       { id: 2, author: 'Darlene Robertson', rating: 5, comment: 'This is amazing product I have.', date: 'July 2, 2020 1:04 PM', likes: 82 },
       { id: 3, author: 'Kathryn Murphy', rating: 5, comment: 'This is amazing product I have.', date: 'June 26, 2020 10:11 AM', likes: 9 },
@@ -59,7 +66,28 @@ export const ProdDetails = () => {
   };
 
   const handleAddToCart = () => {
-    alert(`Added ${quantity} item(s) to cart`);
+    // Create product object with quantity
+    const productWithQuantity = {
+      ...product,
+      quantity: quantity
+    };
+    addToCart(productWithQuantity);
+    setAddedToCart(true);
+    setTimeout(() => setAddedToCart(false), 1500);
+  };
+
+  const handleCheckoutNow = () => {
+    // Add to cart first, then navigate
+    const productWithQuantity = {
+      ...product,
+      quantity: quantity
+    };
+    addToCart(productWithQuantity);
+    navigate('/dashboard/checkout');
+  };
+
+  const handleAddToShortlist = () => {
+    addToShortlist(product);
   };
 
   const handleProductClick = (productId) => {
@@ -70,7 +98,7 @@ export const ProdDetails = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-     
+      {/* Breadcrumb */}
       <div className="py-4 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-sm text-gray-500">
           <Link to="/dashboard" className="hover:text-gray-700">Dashboard</Link>
@@ -81,24 +109,34 @@ export const ProdDetails = () => {
         </div>
       </div>
 
-      
+      {/* Product Details */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="bg-white rounded-lg shadow-sm p-6 md:p-8 mb-8">
           <div className="grid md:grid-cols-2 gap-8">
-          
+            {/* Product Image */}
             <div>
-              <div className="relative bg-gray-100 rounded-lg overflow-hidden mb-4">
-                <img src={black} alt={product.name} className="w-full h-96 object-cover" />
-                <button className="absolute top-4 right-4 bg-white p-2 rounded-lg shadow hover:bg-gray-50">
-                  <Heart className="w-5 h-5" />
-                </button>
-                <button className="absolute top-16 right-4 bg-white p-2 rounded-lg shadow hover:bg-gray-50">
-                  <Eye className="w-5 h-5" />
-                </button>
-              </div>
+             <div className="relative bg-gray-100 rounded-lg overflow-hidden mb-4 p-6">
+  <img src={black} alt={product.name} className="w-full h-96 object-contain" />
+  <button 
+    onClick={handleAddToShortlist}
+    className={`absolute top-4 right-4 p-2 rounded-lg shadow transition-colors ${
+      isInShortlist(product.id) 
+        ? 'bg-pink-500 text-white' 
+        : 'bg-white hover:bg-gray-50'
+    }`}
+  >
+    <Heart className={`w-5 h-5 ${isInShortlist(product.id) ? 'fill-current' : ''}`} />
+  </button>
+  <button className="absolute top-16 right-4 bg-white p-2 rounded-lg shadow hover:bg-gray-50">
+    <Eye className="w-5 h-5" />
+  </button>
+</div>
+
+
+              
             </div>
 
-           
+            {/* Product Info */}
             <div>
               <p className="text-sm text-gray-500 mb-2">{product.seller}</p>
               <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
@@ -113,13 +151,13 @@ export const ProdDetails = () => {
                 <span className="text-gray-500">{product.soldCount} Sold</span>
               </div>
 
-             
+              {/* Description */}
               <div className="mb-6">
                 <h3 className="font-semibold mb-2">Description:</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">{product.description}</p>
               </div>
 
-              
+              {/* Color Selection */}
               <div className="mb-6">
                 <h3 className="font-semibold mb-3">Color: <span className="font-normal text-gray-700">Royal Brown</span></h3>
                 <div className="flex gap-3">
@@ -137,7 +175,7 @@ export const ProdDetails = () => {
                 </div>
               </div>
 
-             
+              {/* Quantity */}
               <div className="mb-6">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="font-semibold">Quantity: <span className="font-normal">{quantity}</span></h3>
@@ -165,21 +203,31 @@ export const ProdDetails = () => {
                 </div>
               </div>
 
-             
+              {/* Action Buttons */}
               <div className="flex gap-4">
                 <button
                   onClick={handleAddToCart}
-                  className="flex-1 bg-white border-2 border-gray-900 text-gray-900 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors"
+                  className={`flex-1 py-3 rounded-lg font-semibold transition-all ${
+                    addedToCart
+                      ? 'bg-green-500 text-white'
+                      : 'bg-white border-2 border-gray-900 text-gray-900 hover:bg-gray-50'
+                  }`}
                 >
-                  Add To Cart
+                  {addedToCart ? '✓ Added to Cart!' : 'Add To Cart'}
                 </button>
-                <button className="flex-1 text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors" style={{backgroundColor: '#FF9A27'}}>
+                <button 
+                  onClick={handleCheckoutNow}
+                  className="flex-1 text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors" 
+                  style={{backgroundColor: '#FF9A27'}}
+                >
                   Checkout Now
                 </button>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Rest of your code remains the same... */}
 
        
         <div className="bg-white rounded-lg shadow-sm p-6 md:p-8 mb-8">
@@ -195,7 +243,7 @@ export const ProdDetails = () => {
                 className="border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow cursor-pointer"
               >
                 <div className="relative">
-                  <img src={black} alt={item.name} className="w-full h-40 object-cover" />
+                  <img src={item.image} alt={item.name} className="w-full h-40 object-cover" />
                   <span className="absolute top-2 left-2 bg-orange-100 text-orange-700 px-2 py-1 rounded text-xs">16</span>
                 </div>
                 <div className="p-3">
@@ -391,7 +439,7 @@ export const ProdDetails = () => {
                   className="border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow cursor-pointer"
                 >
                   <div className="relative">
-                    <img src={black} alt={item.name} className="w-full h-40 object-cover" />
+                    <img src={item.image} alt={item.name} className="w-full h-40 object-cover" />
                     <span className="absolute top-2 left-2 bg-orange-100 text-orange-700 px-2 py-1 rounded text-xs">16</span>
                   </div>
                   <div className="p-3">
