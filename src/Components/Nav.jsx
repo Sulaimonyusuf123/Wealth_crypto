@@ -53,9 +53,9 @@ const Nav = () => {
 
           {/* CTA Buttons */}
           <div className="hidden md:flex items-center space-x-4 mr-4">
-            <button className="text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105" style={{backgroundColor: '#FF9A27'}} onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#e68a1f'} onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#FF9A27'}>
+            <Link to="/register" className="text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105" style={{backgroundColor: '#FF9A27'}} onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#e68a1f'} onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#FF9A27'}>
               Start Investment
-            </button>
+            </Link>
             <button className="bg-white hover:bg-gray-100 text-black p-2.5 rounded-full transition-all duration-200 hover:scale-105">
               <Mail size={20} />
             </button>
@@ -96,9 +96,9 @@ const Nav = () => {
               ))}
             </div>
             <div className="border-t border-gray-800 px-4 py-3 space-y-2">
-              <button className="w-full text-white px-4 py-2 rounded-full text-sm font-medium transition-all duration-200" style={{backgroundColor: '#FF9A27'}} onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#e68a1f'} onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#FF9A27'}>
+              <Link to="/register" className="w-full text-white px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 block text-center" style={{backgroundColor: '#FF9A27'}} onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#e68a1f'} onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#FF9A27'} onClick={() => setIsMobileMenuOpen(false)}>
                 Start Investment
-              </button>
+              </Link>
               <button className="w-full bg-white hover:bg-gray-100 text-black px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 flex items-center justify-center space-x-2">
                 <Mail size={16} />
                 <span>Contact</span>

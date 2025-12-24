@@ -18,7 +18,20 @@ export const App = () => {
     <CartProvider>
       <Routes>
         <Route path="/" element={<LnadingPage />} />
-      
+        <Route path="/shop" element={
+          <>
+            <Nav />
+            <Shop />
+            <Footer />
+          </>
+        } />
+        <Route path="/product/:id" element={
+          <>
+            <Nav />
+            <ProductDetails />
+            <Footer />
+          </>
+        } />
         
         {/* Two separate routes, but both components come from the same file */}
         <Route path="/login" element={<LoginPage />} />

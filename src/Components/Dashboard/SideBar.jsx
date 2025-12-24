@@ -26,10 +26,10 @@ const Sidebar = ({ isMobileOpen, onClose }) => {
 
   const menuItems = [
     { id: 'home', icon: homeIcon, label: 'Home', path: '/dashboard' },
+      { id: 'shops', icon: spotIcon, label: 'Shop', path: '/dashboard/shops' },
     { id: 'market', icon: marketIcon, label: 'Market', path: '/dashboard/market' },
     { id: 'exchange', icon: exchangeIcon, label: 'Exchange', path: '/dashboard/exchange' },
     { id: 'spot', icon: spotIcon, label: 'Spot', path: '/dashboard/spot' },
-    { id: 'shops', icon: spotIcon, label: 'Shop', path: '/dashboard/shops' },
     { id: 'copy-trading', icon: copyTradingIcon, label: 'Copy Trading', path: '/dashboard/copy-trading' },
     { id: 'tesla-news', icon: teslaIcon, label: 'Tesla News', path: '/dashboard/tesla-news' },
     { id: 'wallet', icon: walletIcon, label: 'Wallet', path: '/dashboard/wallet' },

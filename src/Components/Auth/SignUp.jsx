@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Nav = () => {
   return (
@@ -7,20 +8,21 @@ const Nav = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <div className="flex-shrink-0">
-            <a href="/" className="text-white text-2xl font-bold tracking-tight">
+            <Link to="/" className="text-white text-2xl font-bold tracking-tight">
               Wealth Wise<span style={{color: '#FF9A27'}}>.</span>
-            </a>
+            </Link>
           </div>
           
           <div className="flex items-center space-x-4">
-            <button 
+            <Link 
+              to="/register"
               className="text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105" 
               style={{backgroundColor: '#FF9A27'}}
               onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#e68a1f'}
               onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#FF9A27'}
             >
               Start Investment
-            </button>
+            </Link>
             <button className="bg-white hover:bg-gray-100 text-black p-2.5 rounded-full transition-all duration-200 hover:scale-105">
               <Mail size={20} />
             </button>
@@ -32,29 +34,20 @@ const Nav = () => {
 };
 
 export const LoginPage = () => {
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
-  const [currentPage, setCurrentPage] = useState('login');
   const [formData, setFormData] = useState({
     email: '',
     password: '',
     remember: false
   });
 
-  const handleSubmit = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
     console.log('Login submitted:', formData);
+    // Navigate to dashboard after successful login
+    navigate('/dashboard');
   };
-
-  const navigateToRegister = () => {
-    setCurrentPage('register');
-  };
-
-  const navigateToHome = () => {
-    setCurrentPage('/');
-  };
-
-  if (currentPage === 'register') {
-    return <RegisterPage onNavigate={setCurrentPage} />;
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900">
@@ -65,7 +58,7 @@ export const LoginPage = () => {
           <div className="flex items-center justify-between">
             <h1 className="text-4xl font-bold text-white">Login</h1>
             <div className="text-sm text-gray-400">
-              <span className="hover:text-white cursor-pointer" onClick={navigateToHome}>Home</span>
+              <Link to="/" className="hover:text-white cursor-pointer">Home</Link>
               <span className="mx-2">/</span>
               <span className="text-white">Login</span>
             </div>
@@ -136,6 +129,7 @@ export const LoginPage = () => {
 
                 <button
                   onClick={handleSubmit}
+                  type="button"
                   className="w-full text-white py-3 rounded-lg font-medium transition-all duration-200 hover:scale-105"
                   style={{backgroundColor: '#B8722C'}}
                   onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#9e6226'}
@@ -146,13 +140,13 @@ export const LoginPage = () => {
 
                 <div className="text-center text-gray-400 text-sm">
                   Not A Member?{' '}
-                  <button
-                    onClick={navigateToRegister}
+                  <Link
+                    to="/register"
                     style={{color: '#FF9A27'}}
                     className="hover:underline font-medium"
                   >
                     Register
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -163,7 +157,8 @@ export const LoginPage = () => {
   );
 };
 
-export const RegisterPage = ({ onNavigate }) => {
+export const RegisterPage = () => {
+  const navigate = useNavigate();
   const [authMethod, setAuthMethod] = useState('email');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -181,14 +176,6 @@ export const RegisterPage = ({ onNavigate }) => {
     console.log('Registration submitted:', formData);
   };
 
-  const navigateToLogin = () => {
-    if (onNavigate) onNavigate('login');
-  };
-
-  const navigateToHome = () => {
-    if (onNavigate) onNavigate('home');
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900">
       <Nav />
@@ -198,7 +185,7 @@ export const RegisterPage = ({ onNavigate }) => {
           <div className="flex items-center justify-between">
             <h1 className="text-4xl font-bold text-white">Register</h1>
             <div className="text-sm text-gray-400">
-              <span className="hover:text-white cursor-pointer" onClick={navigateToHome}>Home</span>
+              <Link to="/" className="hover:text-white cursor-pointer">Home</Link>
               <span className="mx-2">/</span>
               <span className="text-white">Register</span>
             </div>
@@ -365,13 +352,13 @@ export const RegisterPage = ({ onNavigate }) => {
 
                 <div className="text-center text-gray-400 text-sm">
                   Already Have An Account?{' '}
-                  <button
-                    onClick={navigateToLogin}
+                  <Link
+                    to="/login"
                     style={{color: '#FF9A27'}}
                     className="hover:underline font-medium"
                   >
                     Login
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
